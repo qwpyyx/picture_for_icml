@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wenqi Qiu | Academic Homepage</title>
+  <meta name="description" content="Wenqi Qiu is a Ph.D. candidate at Shenzhen University working on communication-efficient federated learning and large model systems." />
+  <meta name="author" content="Wenqi Qiu" />
+  <meta property="og:title" content="Wenqi Qiu | Academic Homepage" />
+  <meta property="og:description" content="Ph.D. candidate at Shenzhen University working on communication-efficient federated learning and large model systems." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#2F5597" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f5f7fb;
+      --text: #172033;
+      --muted: #5d6b82;
+      --primary: #2f5597;
+      --primary-dark: #213e73;
+      --line: #dce3ef;
+      --card: #ffffff;
+      --shadow: 0 18px 45px rgba(23, 32, 51, 0.10);
+      --radius: 24px;
+      --max-width: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.65;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { color: var(--primary-dark); text-decoration: underline; }
+    .container { width: min(100% - 40px, var(--max-width)); margin: 0 auto; }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand { font-weight: 850; letter-spacing: -0.03em; color: var(--text); font-size: 1.15rem; }
+    .nav-menu { display: flex; align-items: center; gap: 20px; font-size: 0.95rem; }
+    .nav-menu a { color: var(--muted); font-weight: 650; }
+    .nav-menu a:hover { color: var(--primary); text-decoration: none; }
+    .section { padding: 92px 0; }
+    .alt { background: var(--bg-soft); }
+    .hero {
+      padding: 116px 0 96px;
+      background:
+        radial-gradient(circle at top left, rgba(47, 85, 151, 0.16), transparent 34%),
+        linear-gradient(180deg, #fff 0%, #f8faff 100%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .eyebrow, .section-label {
+      margin: 0 0 12px;
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 850;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3 { line-height: 1.18; margin-top: 0; }
+    h1 { margin-bottom: 16px; font-size: clamp(3rem, 8vw, 5.8rem); letter-spacing: -0.07em; }
+    h2 { font-size: clamp(2rem, 4vw, 3.2rem); letter-spacing: -0.055em; margin-bottom: 26px; }
+    h3 { font-size: 1.18rem; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .subtitle { color: var(--primary); font-size: clamp(1.25rem, 2vw, 1.75rem); font-weight: 760; margin: 0 0 20px; max-width: 780px; }
+    .summary { color: var(--muted); font-size: 1.06rem; max-width: 790px; margin-bottom: 30px; }
+    .hero-actions, .contact-links, .profile-links, .pub-links { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--text);
+      font-weight: 760;
+      box-shadow: 0 8px 24px rgba(23, 32, 51, 0.06);
+    }
+    .button:hover { color: var(--primary); text-decoration: none; transform: translateY(-1px); }
+    .button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .button.primary:hover { background: var(--primary-dark); color: #fff; }
+    .profile-card, .card, .publication, .timeline-item, .education-item, .award-list {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .profile-card { padding: 30px; }
+    .avatar {
+      width: 116px;
+      height: 116px;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 4px solid rgba(47, 85, 151, 0.12);
+      box-shadow: 0 14px 34px rgba(47, 85, 151, 0.18);
+      margin-bottom: 22px;
+      background: #eef3ff;
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 18px 0 22px; list-style: none; }
+    .tag-list li { background: rgba(47, 85, 151, 0.10); color: var(--primary-dark); padding: 6px 10px; border-radius: 999px; font-size: 0.88rem; font-weight: 700; }
+    .profile-links a, .pub-links a { font-weight: 760; }
+    .two-col { display: grid; grid-template-columns: 0.76fr 1.24fr; gap: 54px; align-items: start; }
+    .content-block p { color: var(--muted); font-size: 1.04rem; }
+    .cards { display: grid; gap: 18px; }
+    .cards.three { grid-template-columns: repeat(3, 1fr); }
+    .card { padding: 26px; box-shadow: 0 10px 28px rgba(23, 32, 51, 0.07); }
+    .card p, .timeline-body p, .timeline-body li, .publication p, .education-item p { color: var(--muted); }
+    .pub-list, .timeline, .education-list { display: grid; gap: 18px; }
+    .publication { padding: 24px; display: grid; grid-template-columns: 156px 1fr; gap: 22px; box-shadow: 0 10px 28px rgba(23, 32, 51, 0.07); }
+    .pub-venue { align-self: start; background: rgba(47, 85, 151, 0.10); color: var(--primary-dark); border-radius: 16px; padding: 10px 12px; font-weight: 850; text-align: center; }
+    .publication h3 { margin-bottom: 8px; }
+    .timeline-item { display: grid; grid-template-columns: 150px 1fr; gap: 22px; padding: 26px; box-shadow: 0 10px 28px rgba(23, 32, 51, 0.07); }
+    .time { color: var(--primary); font-weight: 850; }
+    .timeline-body ul { margin: 12px 0 0; padding-left: 20px; }
+    .education-list { grid-template-columns: repeat(3, 1fr); }
+    .education-item { padding: 24px; box-shadow: 0 10px 28px rgba(23, 32, 51, 0.07); }
+    .award-list { padding: 26px 30px; box-shadow: 0 10px 28px rgba(23, 32, 51, 0.07); }
+    .award-list li { margin-bottom: 10px; color: var(--muted); }
+    .contact-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; }
+    .site-footer { padding: 30px 0; border-top: 1px solid var(--line); background: #fff; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 16px; color: var(--muted); }
+    @media (max-width: 900px) {
+      .hero-grid, .two-col, .publication, .timeline-item, .contact-panel { grid-template-columns: 1fr; }
+      .cards.three, .education-list { grid-template-columns: 1fr; }
+      .nav { align-items: flex-start; flex-direction: column; padding: 18px 0; }
+      .nav-menu { flex-wrap: wrap; gap: 12px 18px; }
+      .section { padding: 68px 0; }
+      .hero { padding-top: 82px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Primary navigation">
+      <a class="brand" href="#top">Wenqi Qiu</a>
+      <div class="nav-menu">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="top" class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow">Ph.D. Candidate · Shenzhen University</p>
+          <h1>Wenqi Qiu</h1>
+          <p class="subtitle">Communication-Efficient Federated Learning and Large Model Systems</p>
+          <p class="summary">
+            I am a third-year Ph.D. candidate at the College of Computer Science and Software Engineering,
+            Shenzhen University. My research focuses on communication-efficient machine learning systems for
+            large-model adaptation, including federated learning, post-training, continual learning, distributed
+            training/inference acceleration, and LLM quantization.
+          </p>
+          <div class="hero-actions" aria-label="Profile links">
+            <a class="button primary" href="mailto:qiuwenqi2023@email.szu.edu.cn">Email</a>
+            <a class="button" href="https://github.com/qwpyyx">GitHub</a>
+            <a class="button" href="#publications">Publications</a>
+          </div>
+        </div>
+        <aside class="profile-card" aria-label="Profile summary">
+          <div class="avatar"><img src="https://avatars.githubusercontent.com/u/43367931?v=4" alt="Wenqi Qiu GitHub avatar" /></div>
+          <h2>Research Interests</h2>
+          <ul class="tag-list">
+            <li>Federated LLM Adaptation</li>
+            <li>LLM Post-training</li>
+            <li>Communication-Efficient ML</li>
+            <li>Distributed AI Infrastructure</li>
+            <li>LLM Quantization</li>
+            <li>Continual Learning</li>
+          </ul>
+          <div class="profile-links">
+            <a href="https://github.com/qwpyyx">GitHub</a>
+            <a href="mailto:qiuwenqi2023@email.szu.edu.cn">Email</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about" class="section alt">
+      <div class="container two-col">
+        <div>
+          <p class="section-label">About</p>
+          <h2>Building efficient learning systems for large-model adaptation.</h2>
+        </div>
+        <div class="content-block">
+          <p>
+            My work studies how large models can be adapted in distributed and resource-constrained environments.
+            I am particularly interested in reducing communication costs while preserving optimization signals in
+            federated LLM fine-tuning, continual learning, and post-training systems.
+          </p>
+          <p>
+            I have published first-author papers at ICML, IEEE INFOCOM, and IEEE Transactions on Industrial Informatics.
+            I am open to research internship opportunities in LLM post-training, distributed AI infrastructure, and
+            LLM quantization/optimization.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="research" class="section">
+      <div class="container">
+        <p class="section-label">Research</p>
+        <h2>Current Directions</h2>
+        <div class="cards three">
+          <article class="card">
+            <h3>Communication-Efficient Federated LLMs</h3>
+            <p>Sparse upload scheduling and update selection for federated large language model adaptation under tight uplink budgets.</p>
+          </article>
+          <article class="card">
+            <h3>Federated Continual Learning</h3>
+            <p>Conflict-aware model update selection for mitigating forgetting while maintaining communication efficiency.</p>
+          </article>
+          <article class="card">
+            <h3>Large Model Systems</h3>
+            <p>Distributed training/inference acceleration, post-training pipelines, and LLM quantization/optimization methods.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="publications" class="section alt">
+      <div class="container">
+        <p class="section-label">Selected Publications</p>
+        <h2>Publications</h2>
+        <div class="pub-list">
+          <article class="publication">
+            <div class="pub-venue">ICML 2026</div>
+            <div>
+              <h3>Less Is More in Federated Continual Learning: RieSelect for Conflict-Aware Layer Selection in LLMs</h3>
+              <p><strong>Wenqi Qiu</strong>, Yipeng Zhou, Lin Zhu, and Laizhong Cui</p>
+            </div>
+          </article>
+          <article class="publication">
+            <div class="pub-venue">IEEE INFOCOM 2025</div>
+            <div>
+              <h3>FLM-TopK: Expediting Federated Large Language Model Tuning by Sparsifying Intervalized Gradients</h3>
+              <p><strong>Wenqi Qiu</strong>, Yipeng Zhou, Jinzhi Wang, Quan Z. Sheng, and Laizhong Cui</p>
+            </div>
+          </article>
+          <article class="publication">
+            <div class="pub-venue">IEEE TII 2023</div>
+            <div>
+              <h3>Decentralized Federated Learning for Industrial IoT With Deep Echo State Networks</h3>
+              <p><strong>Wenqi Qiu</strong>, Wu Ai, Huazhou Chen, Quanxi Feng, and Guoqiang Tang</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="container">
+        <p class="section-label">Research Experience</p>
+        <h2>Selected Projects</h2>
+        <div class="timeline">
+          <article class="timeline-item">
+            <div class="time">2026–2027</div>
+            <div class="timeline-body">
+              <h3>Rethinking LoRA: Signal-Preserving Upload Scheduling for Federated LLM Adaptation</h3>
+              <p>Signal-preserving sparse upload scheduling for federated LLM adaptation under tight uplink budgets.</p>
+              <ul>
+                <li>Formulated low-budget FedLoRA as upload scheduling over structurally consistent A/B-pair effective updates.</li>
+                <li>Developed a signal-preserving allocation rule that estimates shared descent signal and heterogeneity noise.</li>
+                <li>Designed gap-aware client-module assignment with lightweight effective-update sketches and min-cost flow.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <div class="time">2025–2026</div>
+            <div class="timeline-body">
+              <h3>RieSelect: Conflict-Aware Layer Selection for Federated Continual Learning</h3>
+              <p>Communication-efficient federated continual learning for LLMs under uplink budgets.</p>
+              <ul>
+                <li>Identified the less-is-more effect in federated continual learning.</li>
+                <li>Designed a Fisher-metric safe-basin mechanism to constrain risky layer updates without replaying historical data.</li>
+                <li>Formulated sparse uplink as a utility-risk knapsack problem for layer selection.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <div class="time">2024–2025</div>
+            <div class="timeline-body">
+              <h3>FLM-TopK: Communication-Efficient Federated LLM Tuning</h3>
+              <p>Gradient sparsification framework for communication-efficient federated large language model tuning.</p>
+              <ul>
+                <li>Proposed intervalized TopK to reduce position-index overhead in sparse gradient transmission.</li>
+                <li>Modeled fine-tuning gradient distributions and optimized interval size and sparsification rate.</li>
+                <li>Evaluated the framework on DistilBERT, RoBERTa, and LLaMA2-7B across public datasets.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <div class="time">2022–2023</div>
+            <div class="timeline-body">
+              <h3>ADMM-dESN: Decentralized Federated Learning for Industrial IoT</h3>
+              <p>Peer-to-peer federated learning framework based on deep echo state networks.</p>
+              <ul>
+                <li>Built a decentralized federated learning framework for Industrial IoT without a trusted central server.</li>
+                <li>Combined decentralized average consensus and ADMM for local optimization and distributed aggregation.</li>
+                <li>Studied robustness, data heterogeneity, training time, and prediction performance across benchmarks.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="section alt">
+      <div class="container">
+        <p class="section-label">Education</p>
+        <h2>Education</h2>
+        <div class="education-list">
+          <article class="education-item">
+            <h3>Shenzhen University</h3>
+            <p>Ph.D. Candidate in Computer Technology<br />2023.09 – Present</p>
+          </article>
+          <article class="education-item">
+            <h3>Guilin University of Technology</h3>
+            <p>M.Sc. in Applied Statistics<br />2020.09 – 2022.07</p>
+          </article>
+          <article class="education-item">
+            <h3>Beijing Institute of Technology, Zhuhai</h3>
+            <p>B.Sc. in Applied Statistics<br />2016.09 – 2020.07</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="awards" class="section">
+      <div class="container two-col">
+        <div>
+          <p class="section-label">Honors</p>
+          <h2>Honors & Awards</h2>
+        </div>
+        <ul class="award-list">
+          <li>First Prize, Top Innovative Doctoral Talent Scholarship, 2025</li>
+          <li>Selected, Top Ph.D. Talent Cultivation Program, College of Computer Science and Software Engineering, 2025</li>
+          <li>Ph.D. Academic Scholarship, 2023 / 2024 / 2025</li>
+          <li>Special Prize, Top Innovative Doctoral Talent Scholarship, 2023</li>
+          <li>Selected, Excellent Ph.D. Student Selection and Funding Program in Electronic Information, 2023</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact" class="section alt">
+      <div class="container contact-panel">
+        <div>
+          <p class="section-label">Contact</p>
+          <h2>Let’s connect.</h2>
+          <p class="summary">I am open to research discussions and internship opportunities in LLM post-training, distributed AI infrastructure, and LLM optimization.</p>
+        </div>
+        <div class="contact-links">
+          <a class="button primary" href="mailto:qiuwenqi2023@email.szu.edu.cn">qiuwenqi2023@email.szu.edu.cn</a>
+          <a class="button" href="https://github.com/qwpyyx">GitHub: qwpyyx</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Wenqi Qiu</span>
+      <span>Last updated: June 2026</span>
+    </div>
+  </footer>
+</body>
+</html>
